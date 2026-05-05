@@ -3,8 +3,8 @@
 A successful execution of the following tests will verify the installation and optimization of NumPy on the new RISE software stack. 
 
 Two Python scripts are provided for testing:
-*   `my_test.py` - Runs the official, exhaustive NumPy test suite.
-*   `pytest2.py` - Runs a quick sanity check on core components.
+*   `numpy_test1.py` - Runs the official, exhaustive NumPy test suite.
+*   `numpy_test2.py` - Runs a quick sanity check on core components.
 
 ## Step 1: Environment Setup
 
@@ -35,14 +35,14 @@ source ~/numpy_test_env/bin/activate
 pip install pytest hypothesis setuptools meson
 ```
 
-Step 2: Run the Full Test Suite (my_test.py)
+Step 2: Run the Full Test Suite (numpy_test1.py)
 
 The most thorough way to test a NumPy installation is to run its own built-in test suite. This ensures that all C-extensions, linear algebra libraries (BLAS/LAPACK), and core functions are working correctly on our specific hardware architecture.
 
 Run the test script:
 
 ```
-python my_test.py 
+python numpy_test1.py 
 ```
 
 Expected Output: The test will take a few minutes to run thousands of checks. The output should look like this near the end (exact numbers may vary slightly):
@@ -52,14 +52,14 @@ Expected Output: The test will take a few minutes to run thousands of checks. Th
 37065 passed, 987 skipped, 1305 deselected, 30 xfailed, 4 xpassed, 18 warnings in 149.49s (0:02:29)
 ```
 
-Step 3: Run the Core Sanity Check (pytest2.py)
+Step 3: Run the Core Sanity Check (numpy_test2.py)
 
 This second test is not as comprehensive, but runs a reasonable subset to quickly verify that the core components (array creation, broadcasting, random number generation, and C-compiled linear algebra) are functioning and highly optimized.
 
 Run the test script:
 
 ```
-python pytest2.py 
+python numpy_test2.py 
 ```
 
 Expected Output:
